@@ -1,0 +1,103 @@
+{
+  "mae": 69.849,
+  "rmse": 174.326,
+  "rmsle": 0.4838,
+  "r2": 0.7522,
+  "model_comparison": {
+    "lightgbm": {
+      "mae": 69.849,
+      "rmse": 174.326,
+      "rmsle": 0.4838,
+      "r2": 0.7522
+    },
+    "random_forest": {
+      "mae": 69.318,
+      "rmse": 169.918,
+      "rmsle": 0.4934,
+      "r2": 0.7646
+    }
+  },
+  "selected_model": "lightgbm",
+  "training_sampling_note": "LightGBM trained on up to 120k sampled rows; Random Forest trained on up to 40k sampled rows for practical runtime.",
+  "validation_weeks": [
+    131,
+    145
+  ],
+  "train_rows": 403650,
+  "validation_rows": 49301,
+  "cutoff_week": 130,
+  "validation_strategy": "Rolling-origin one-week-ahead validation; lag features use only earlier observed weeks.",
+  "baseline_last_week": {
+    "mae": 96.983,
+    "rmse": 262.94,
+    "rmsle": 0.6953,
+    "r2": 0.4363
+  },
+  "feature_importance": [
+    {
+      "feature": "numeric__series_mean",
+      "importance": 594048
+    },
+    {
+      "feature": "numeric__rolling_8",
+      "importance": 207538
+    },
+    {
+      "feature": "numeric__lag_1",
+      "importance": 204601
+    },
+    {
+      "feature": "numeric__rolling_4",
+      "importance": 124589
+    },
+    {
+      "feature": "numeric__emailer_for_promotion",
+      "importance": 42628
+    },
+    {
+      "feature": "numeric__checkout_price",
+      "importance": 22496
+    },
+    {
+      "feature": "numeric__price_ratio",
+      "importance": 18970
+    },
+    {
+      "feature": "numeric__homepage_featured",
+      "importance": 13734
+    },
+    {
+      "feature": "numeric__price_diff",
+      "importance": 12218
+    },
+    {
+      "feature": "numeric__base_price",
+      "importance": 5255
+    },
+    {
+      "feature": "numeric__week",
+      "importance": 4170
+    },
+    {
+      "feature": "numeric__lag_2",
+      "importance": 2878
+    },
+    {
+      "feature": "numeric__week_gap",
+      "importance": 2838
+    },
+    {
+      "feature": "categorical__category_Seafood",
+      "importance": 2624
+    },
+    {
+      "feature": "numeric__lag_4",
+      "importance": 2524
+    }
+  ],
+  "improvement_vs_baseline_percent": {
+    "mae": 27.98,
+    "rmse": 33.7,
+    "rmsle": 30.42
+  }
+}
