@@ -6,6 +6,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -111,8 +112,18 @@ def forecast(req:ForecastRequest):
         vals.append(p); weeks.append(w)
         prediction_rows.append({"week":w,"predicted_orders":int(round(p))})
     result=prediction_rows[-1]
+    history_mean=float(hist.num_orders.mean())
+    change_pct=((float(result["predicted_orders"])-history_mean)/history_mean*100) if history_mean else 0.0
+    if change_pct >= 10:
+        signal="Demand is materially above this series' historical average. Review capacity, staffing and ingredient availability."
+    elif change_pct <= -10:
+        signal="Demand is materially below this series' historical average. Review preparation and procurement plans before committing stock."
+    else:
+        signal="Forecast is close to the historical average. Use the forecast as one input alongside current operational information."
     return {"center_id":req.center_id,"meal_id":req.meal_id,"category":meal.category,"cuisine":meal.cuisine,
-            **result,"history_last_week":int(hist.week.max()),"history_mean":round(float(hist.num_orders.mean()),2),
+            **result,"forecast_path":prediction_rows,
+            "history_last_week":int(hist.week.max()),"history_mean":round(history_mean,2),
+            "change_vs_history_pct":round(change_pct,2),"decision_signal":signal,
             "forecast_horizon":req.week-145,"method":"Recursive multi-step forecasting",
             "note":"This predicts orders, not kilograms or portions of food waste. Convert demand to procurement/production plans only with operational yield and portion-size data."}
 
@@ -122,3 +133,11 @@ def predictions():
     if not path.exists(): raise HTTPException(404,"Forecast output not found. Run python -m ml.train.")
     df=pd.read_csv(path)
     return {"rows":len(df),"predictions":df.head(500).to_dict(orient="records")}
+
+
+@app.get("/api/submission/download")
+def download_submission():
+    path=ROOT/"data"/"outputs"/"submission.csv"
+    if not path.exists():
+        raise HTTPException(404,"Submission file not found. Run python -m ml.train first.")
+    return FileResponse(path, media_type="text/csv", filename="MealCast_AI_submission.csv")

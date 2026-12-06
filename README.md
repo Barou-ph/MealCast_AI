@@ -166,7 +166,14 @@ Do not claim a model is accurate until `python -m ml.train` has completed and th
 | POST | `/api/forecast` | Recursive forecast for a center-meal pair and week 146–155 |
 | GET | `/api/predictions` | Preview generated test predictions |
 
-## 7. Academic and operational limitations
+## 7. Product capabilities added for the demo
+
+- 10-week forecast path visualization for a selected center-meal series; the recursive path shows how prior predictions become later lag inputs.
+- Operational signal compares the selected forecast with that series' historical mean. It is a transparent heuristic, not an automated procurement order.
+- Downloadable `submission.csv` endpoint at `/api/submission/download`, preserving the supplied test ID order.
+- MealCast AI vector logo at `frontend/public/mealcast-logo.svg`.
+
+## 8. Academic and operational limitations
 
 - The dataset contains order counts and operational descriptors; it does not include actual food discarded, ingredient weights, recipes, inventory, or portion yields.
 - The product therefore forecasts demand and supports production/procurement planning; it must not claim to measure or predict actual food waste.
@@ -175,7 +182,7 @@ Do not claim a model is accurate until `python -m ml.train` has completed and th
 - Forecast uncertainty is not currently represented as a prediction interval.
 - The Random Forest comparison is trained on up to 40k sampled rows, while LightGBM uses up to 120k sampled rows. The final selected LightGBM model is retrained on up to 120k rows; record this when interpreting comparison results.
 
-## 8. Demo storyline (3–5 minutes)
+## 9. Demo storyline (3–5 minutes)
 
 1. Problem: weekly demand uncertainty makes meal production and procurement difficult.
 2. Data: explain the 456,548 historical rows, 77 centers, 51 meals, and 145 weeks.
@@ -184,7 +191,7 @@ Do not claim a model is accurate until `python -m ml.train` has completed and th
 5. Evidence: show actual MAE/RMSE/RMSLE/R² and compare with last-week baseline.
 6. Limitation: predicted orders are not measured waste; recipe and inventory data are future integrations.
 
-## 9. Before submission
+## 10. Before submission
 
 - [ ] Run EDA and inspect `reports/DATA_AUDIT.md`.
 - [ ] Run training successfully and verify all generated artifacts.
